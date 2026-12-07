@@ -123,13 +123,26 @@ html,body{margin:0;height:100%;background:#e9e5d8;font-family:Georgia,'Palatino 
  box-shadow:0 2px 4px rgba(50,42,15,.38),inset 0 0 0 2px rgba(255,255,250,.35),inset 0 -3px 6px rgba(110,92,45,.32),inset 0 2px 3px rgba(255,255,255,.5);
  text-shadow:0 1px 0 rgba(255,255,250,.6)}
 .env.untie .seal{transition:opacity .9s ease .9s}
+
+/* real untie: knot tugs loose, loops deflate, tails slide through */
+.bowwrap{position:absolute;left:20%;top:22%;width:60%;aspect-ratio:720/729;z-index:6;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(30,30,15,.4));animation:bsway 3.6s ease-in-out infinite;transform-origin:50% 23%}
+.bowwrap img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50.3% 23.3%;display:block}
+.env.untie .bowwrap{animation:none}
+.env.untie .bk{animation:uk 1.5s cubic-bezier(.45,0,.3,1) forwards}
+.env.untie .bl{animation:ul 1.5s cubic-bezier(.45,0,.3,1) forwards}
+.env.untie .br{animation:ur 1.5s cubic-bezier(.45,0,.3,1) forwards}
+.env.untie .bt{animation:ut 1.5s cubic-bezier(.45,0,.3,1) forwards}
+@keyframes uk{0%{transform:none;opacity:1}20%{transform:rotate(-9deg) scale(1.1)}45%{transform:rotate(7deg) scale(.9);opacity:1}65%{transform:rotate(14deg) scale(.55);opacity:0}100%{opacity:0}}
+@keyframes ul{0%{transform:none;opacity:1}22%{transform:rotate(-3deg) scale(1.03,.98)}100%{transform:translate(8%,24%) rotate(38deg) scale(.12,.3);opacity:0}}
+@keyframes ur{0%{transform:none;opacity:1}22%{transform:rotate(3deg) scale(1.03,.98)}100%{transform:translate(-8%,24%) rotate(-38deg) scale(.12,.3);opacity:0}}
+@keyframes ut{0%{transform:none;opacity:1}22%{transform:translateY(2%) scaleY(1.03)}100%{transform:translateY(50%) scale(.82,1.4) rotate(1.5deg);opacity:0}}
 </style></head>
 <body>
 <div id="stage"><div id="specks"></div>
   <div id="intro"><div class="names">Azmat &amp; Saba</div>
     <div class="env" id="env"><div class="letter"></div><div class="flap"></div><div class="seal">A&amp;S</div>
 
-<img class="bowimg" src="bow_cream.png" alt=""></div>
+<div class="bowwrap"><img class="bt" src="bow_tails.png" alt=""><img class="bl" src="bow_loopL.png" alt=""><img class="br" src="bow_loopR.png" alt=""><img class="bk" src="bow_knot.png" alt=""></div></div>
     <div class="hint">Tap to open</div></div>
   <div id="viewer">
     <button class="nav" id="prev" aria-label="Previous">&#8249;</button>
