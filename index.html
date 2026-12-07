@@ -99,6 +99,8 @@ html,body{margin:0;height:100%;background:#e9e5d8;font-family:Georgia,'Palatino 
 .rv::before,.rv::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 3px,transparent 3px 5px)}
 .rv::before{left:0}.rv::after{right:0}
 .env.untie .rv{transform:translateY(-115%);opacity:0}
+.bowimg{position:absolute;left:18%;top:28%;width:64%;z-index:6;pointer-events:none;transform-origin:50% 22%;filter:drop-shadow(0 6px 8px rgba(30,30,15,.4));animation:bsway 3.6s ease-in-out infinite;transition:transform 1.3s cubic-bezier(.55,0,.3,1),opacity 1s ease .15s}
+.env.untie .bowimg{animation:none;transform:translateY(30%) rotate(9deg) scale(.96);opacity:0}
 .bowg{position:absolute;left:22%;top:14%;width:56%;z-index:6;overflow:visible;filter:drop-shadow(0 4px 5px rgba(30,30,15,.35));pointer-events:none;animation:bsway 3.6s ease-in-out infinite}
 .bowg .tl,.bowg .tr,.bowg .lp,.bowg .rp{transform-box:fill-box;transition:transform 1s cubic-bezier(.55,0,.3,1),opacity .8s ease}
 .bowg .tl{transform-origin:100% 0}.bowg .tr{transform-origin:0 0}.bowg .lp{transform-origin:100% 50%}.bowg .rp{transform-origin:0 50%}
@@ -113,14 +115,7 @@ html,body{margin:0;height:100%;background:#e9e5d8;font-family:Georgia,'Palatino 
   <div id="intro"><div class="names">Azmat &amp; Saba</div>
     <div class="env" id="env"><div class="letter"></div><div class="flap"></div><div class="seal">A&amp;S</div>
 <div class="rb"></div><div class="rv"></div>
-<svg class="bowg" viewBox="0 0 200 200"><defs><linearGradient id="chf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7ea"/><stop offset=".55" stop-color="#e9e0c4"/><stop offset="1" stop-color="#d2c6a0"/></linearGradient></defs>
-<path class="tl" d="M97 108C88 140 70 165 44 190L66 199L78 180C92 162 102 140 104 114Z" fill="url(#chf)"/>
-<path class="tr" d="M103 108C112 140 130 165 156 190L134 199L122 180C108 162 98 140 96 114Z" fill="url(#chf)"/>
-<path class="lp" d="M100 100C75 60 24 64 28 100C32 136 76 138 100 108Z" fill="url(#chf)" fill-opacity=".96"/>
-<path class="rp" d="M100 100C125 60 176 64 172 100C168 136 124 138 100 108Z" fill="url(#chf)" fill-opacity=".96"/>
-<path class="lp" d="M94 98C74 76 48 78 46 98" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
-<path class="rp" d="M106 98C126 76 152 78 154 98" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
-</svg></div>
+<img class="bowimg" src="bow_cream.png" alt=""></div>
     <div class="hint">Tap to open</div></div>
   <div id="viewer">
     <button class="nav" id="prev" aria-label="Previous">&#8249;</button>
