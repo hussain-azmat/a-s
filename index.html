@@ -109,6 +109,20 @@ html,body{margin:0;height:100%;background:#e9e5d8;font-family:Georgia,'Palatino 
 .env.untie .lp,.env.untie .rp{transform:scaleX(.1);opacity:0;transition-delay:.2s}
 .env.untie .rb{transform:translateX(112%);opacity:0}
 .env .seal{z-index:8}
+
+/* untie + blended seal */
+.env.untie .bowimg{animation:untie 1.5s cubic-bezier(.5,0,.3,1) forwards;transition:none}
+@keyframes untie{
+ 0%{transform:none;opacity:1}
+ 18%{transform:scale(1.04,.98) rotate(-1.5deg)}
+ 45%{transform:perspective(500px) rotateY(24deg) scale(.62,1.12) translateY(4%);opacity:1}
+ 75%{transform:perspective(500px) rotateY(62deg) scale(.22,1.35) translateY(22%);opacity:.85}
+ 100%{transform:perspective(500px) rotateY(88deg) scale(.04,1.5) translateY(40%);opacity:0}}
+.env .seal{top:42.6%;width:15%;font-size:clamp(11px,3.2vw,17px);color:#8a8158;
+ background:radial-gradient(circle at 38% 32%,#f3ecd2,#e0d5b0 55%,#c9bb8e);
+ box-shadow:0 2px 4px rgba(50,42,15,.38),inset 0 0 0 2px rgba(255,255,250,.35),inset 0 -3px 6px rgba(110,92,45,.32),inset 0 2px 3px rgba(255,255,255,.5);
+ text-shadow:0 1px 0 rgba(255,255,250,.6)}
+.env.untie .seal{transition:opacity .9s ease .9s}
 </style></head>
 <body>
 <div id="stage"><div id="specks"></div>
