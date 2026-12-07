@@ -98,6 +98,7 @@ const PAGES=[
  {ev:"qawali",img:"qawali",hot:[1460,DIR_V],acts:[dir(DIR_V),cal("Qawali Night","2027-01-23","21:00","23:30","Amma Farmhouse, Memon Goth, Karachi")]},
  {ev:"valima",img:"valima1",acts:[]},
  {ev:"valima",img:"valima2",hot:[1385,DIR_V],acts:[dir(DIR_V),cal("Valima of Azmat & Saba","2027-01-24","12:00","15:00","Amma Farmhouse, Memon Goth, Karachi")]},
+ {ev:"valima",img:"dress",acts:[]},
  {ev:"valima",img:"valima3",hot:[1554,DIR_V],acts:[dir(DIR_V),...PHONES.map(p=>({t:"Call "+p.replace(/^(\d{4})(\d+)$/,"$1 $2"),h:"tel:"+p}))]}
 ];
 function dir(u){return{t:"Get directions",h:u,pri:1}}
