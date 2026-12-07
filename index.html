@@ -67,15 +67,37 @@ html,body{margin:0;height:100%;background:#e9e5d8;font-family:Georgia,'Palatino 
 #host{position:fixed;right:12px;bottom:12px;z-index:20;background:#fffdf6;border:1px solid var(--sage);border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none;max-width:290px}
 #host label{display:block;margin:6px 0}
 #host input[type=text]{width:100%;margin-top:6px;font-size:12px;padding:6px}
+
+/* ribbons */
+.rib{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible}
+.rib svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(30,30,15,.35))}
+.rib .p{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .7s ease}
+.rib .lt{transform-origin:100% 0}.rib .rt{transform-origin:0 0}
+.rib .ll{transform-origin:100% 50%}.rib .rl{transform-origin:0 50%}
+.rib .bw{animation:bsway 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bsway{50%{transform:rotate(-1.2deg) scale(1.015)}}
+.rib .bw{transition:transform 1.15s cubic-bezier(.65,0,.3,1),opacity .5s ease .75s}
+.env.untie .bw{animation:none;transform:translateY(-120%);opacity:0}
+#sw{position:absolute;inset:0;overflow:hidden;border-radius:8px;pointer-events:none;z-index:6}
+#sw i{position:absolute;top:-15%;left:-40%;width:13%;height:130%;transform:skewX(-14deg);opacity:0;background:linear-gradient(90deg,rgba(236,226,190,0),#e4d9b4 22%,#faf5e4 50%,#dccfa6 78%,rgba(236,226,190,0));box-shadow:0 0 22px rgba(60,60,30,.25)}
+.bm{position:absolute;top:-4px;right:9%;width:20px;height:62px;z-index:7;pointer-events:none;background:linear-gradient(90deg,#5b6340,#7a8758 45%,#4a5133);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transform-origin:top center;animation:bmsway 5s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+@keyframes bmsway{50%{transform:rotate(3deg)}}
 </style></head>
 <body>
 <div id="stage"><div id="specks"></div>
   <div id="intro"><div class="names">Azmat &amp; Saba</div>
-    <div class="env" id="env"><div class="letter"></div><div class="flap"></div><div class="seal">A&amp;S</div></div>
+    <div class="env" id="env"><div class="letter"></div><div class="flap"></div><div class="seal">A&amp;S</div><div class="rib"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><defs>
+<linearGradient id="sat2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d3c79f"/><stop offset=".45" stop-color="#fbf6e6"/><stop offset="1" stop-color="#d3c79f"/></linearGradient></defs>
+<g class="bw">
+<rect x="141" y="-60" width="18" height="320" fill="url(#sat2)"/>
+<path d="M148 104C141 126 130 146 118 170L128 175C142 156 151 134 153 112Z" fill="url(#sat2)"/>
+<path d="M152 104C159 126 170 146 182 170L172 175C158 156 149 134 147 112Z" fill="url(#sat2)"/>
+<rect x="142" y="92" width="16" height="16" rx="6" fill="url(#sat2)"/>
+</g></svg></div></div>
     <div class="hint">Tap to open</div></div>
   <div id="viewer">
     <button class="nav" id="prev" aria-label="Previous">&#8249;</button>
-    <div id="card"></div>
+    <div id="card"><div id="sw"><i></i></div><div class="bm"></div></div>
     <div id="dots"></div>
     <div id="bar"></div>
     <button class="nav" id="next" aria-label="Next">&#8250;</button>
@@ -110,12 +132,13 @@ const ADMIN=!!QS.get("admin")||HASH==="admin";
 const ALL=["nikah","mayoon","qawali","valima"];
 const want=ADMIN||!HASH?ALL:HASH.split(/[-,]/).filter(x=>ALL.includes(x));
 const list=PAGES.filter(p=>want.includes(p.ev));
-const card=document.getElementById("card"),dots=document.getElementById("dots"),bar=document.getElementById("bar");
+const card=document.getElementById("card"),SW=document.querySelector("#sw i"),dots=document.getElementById("dots"),bar=document.getElementById("bar");
 list.forEach((p,i)=>{const d=document.createElement("div");d.className="pg";d.innerHTML=`<img src="${p.img}.jpg" alt="">`+(p.hot?`<a class="hot" href="${p.hot[1]}" target="_blank" rel="noopener" aria-label="Get directions" style="top:${(p.hot[0]-42)/19.2}%;height:${84/19.2}%"></a>`:"");card.appendChild(d);dots.appendChild(document.createElement("i"))});
 const sp=document.getElementById("specks");for(let i=0;i<22;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.setProperty("--dx",(Math.random()*80-40)+"px");s.style.animationDuration=(9+Math.random()*10)+"s";s.style.animationDelay=(-Math.random()*14)+"s";const z=3+Math.random()*6;s.style.width=s.style.height=z+"px";sp.appendChild(s)}
-let cur=0;
+let cur=0;show.n=0;
 function show(n){cur=Math.max(0,Math.min(list.length-1,n));
- [...card.children].forEach((c,i)=>{c.classList.toggle("active",i===cur);c.classList.toggle("prev",i<cur)});
+ [...card.querySelectorAll(".pg")].forEach((c,i)=>{c.classList.toggle("active",i===cur);c.classList.toggle("prev",i<cur)});
+ if(SW&&SW.animate&&show.n++)SW.animate([{left:"-40%",opacity:0},{opacity:.75,offset:.25},{opacity:.75,offset:.75},{left:"115%",opacity:0}],{duration:1100,easing:"cubic-bezier(.4,0,.2,1)"});
  [...dots.children].forEach((c,i)=>c.classList.toggle("on",i===cur));
  bar.innerHTML="";list[cur].acts.forEach(a=>{const b=document.createElement(a.h?"a":"button");b.className="btn"+(a.pri?" pri":"");b.textContent=a.t;if(a.h){b.href=a.h;b.target="_blank";b.rel="noopener"}else b.onclick=a.f;bar.appendChild(b)});}
 document.getElementById("prev").onclick=()=>show(cur-1);document.getElementById("next").onclick=()=>show(cur+1);
@@ -123,7 +146,7 @@ let x0=null;card.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passi
 card.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null});
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
 card.addEventListener("click",e=>{const r=card.getBoundingClientRect();if(e.target.closest("a,button"))return;show(cur+(e.clientX-r.left>r.width/2?1:-1))});
-document.getElementById("intro").onclick=()=>{document.getElementById("env").classList.add("open");setTimeout(()=>{document.getElementById("intro").classList.add("gone");document.getElementById("viewer").classList.add("show");show(0)},1900)};
+let opened=0;document.getElementById("intro").onclick=()=>{if(opened++)return;const E=document.getElementById("env");E.classList.add("untie");setTimeout(()=>E.classList.add("open"),1300);setTimeout(()=>{document.getElementById("intro").classList.add("gone");document.getElementById("viewer").classList.add("show");show(0)},3100)};
 // host panel: ?admin=1
 if(ADMIN){const h=document.getElementById("host");h.style.display="block";const L=document.getElementById("link");
  const upd=()=>{const v=[...h.querySelectorAll("input[type=checkbox]:checked")].map(i=>i.value).join(",");L.value=location.origin+location.pathname+"?e="+v};
