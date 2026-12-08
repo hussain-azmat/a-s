@@ -14,11 +14,11 @@ input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;pa
 small{color:#7b8764}
 </style></head><body><div class="box">
 <h1>Choose what this guest is invited to</h1>
-<div class="pre"><button data-p="nikah,mayoon,qawali,valima">All events</button><button data-p="nikah">Nikah only</button><button data-p="nikah,valima">Nikah + Valima</button><button data-p="mayoon,qawali">Mayoon + Qawali</button><button data-p="valima">Valima only</button></div>
+<div class="pre"><button data-p="nikah,mayoon,qawali,valima">All events</button><button data-p="nikah,valima">Nikah + Valima</button><button data-p="mayoon,qawali,valima">Mayoon + Qawali + Valima</button><button data-p="valima">Valima only</button></div>
 <label class="ev"><input type="checkbox" value="nikah" checked> Nikah &ndash; 18 Jan, Hyderabad</label>
 <label class="ev"><input type="checkbox" value="mayoon" checked> Mayoon &ndash; 22 Jan, Karachi</label>
 <label class="ev"><input type="checkbox" value="qawali" checked> Qawali night &ndash; 23 Jan</label>
-<label class="ev"><input type="checkbox" value="valima" checked> Valima &ndash; 24 Jan (incl. dress code)</label>
+<label class="ev"><input type="checkbox" value="valima" checked> Valima &ndash; 24 Jan (always included with other events)</label>
 <input type="text" id="g" placeholder="Guest name (optional, shows as &ldquo;Dear &hellip;&rdquo;)">
 <div id="out"></div>
 <div class="row"><button class="pri" id="cp">Copy link</button><a class="b" id="wa" target="_blank" rel="noopener">Share via WhatsApp</a><a class="b" id="pv" target="_blank" rel="noopener">Preview</a></div>
@@ -27,7 +27,7 @@ small{color:#7b8764}
 const B=location.origin+location.pathname.replace(/send\.html$/,"");
 const cb=[...document.querySelectorAll("input[type=checkbox]")],g=document.getElementById("g"),out=document.getElementById("out");
 function url(){const v=cb.filter(c=>c.checked).map(c=>c.value);if(!v.length)return"";let u=B+"?e="+v.join(",");if(g.value.trim())u+="&g="+encodeURIComponent(g.value.trim());return u}
-function upd(){const u=url();out.textContent=u||"Select at least one event";document.getElementById("pv").href=u||"#";
+function upd(){const vb=cb.find(c=>c.value==='valima');if(cb.some(c=>c.checked&&c.value!=='valima'))vb.checked=true;vb.disabled=cb.some(c=>c.checked&&c.value!=='valima');const u=url();out.textContent=u||"Select at least one event";document.getElementById("pv").href=u||"#";
  document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent("Assalamu Alaikum"+(g.value.trim()?" "+g.value.trim():"")+",\nYou are warmly invited to the wedding of Azmat & Saba. Please open your invitation:\n"+u)}
 cb.forEach(c=>c.onchange=upd);g.oninput=upd;
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=b.dataset.p.split(",");cb.forEach(c=>c.checked=p.includes(c.value));upd()});
