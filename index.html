@@ -161,10 +161,11 @@ html,body{margin:0;height:100%;background:#e9e5d8;font-family:Georgia,'Palatino 
 <script>
 // Opens Google Maps with your current location as the start and the venue as the destination (like a shared WhatsApp location)
 const DIR_V="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=24.9044228,67.2443399";
+const DIR_N="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=25.3856842,68.3400759";
 const DIR_M="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent("PS City 2, Sector 31, Punjabi Saudagaran Phase 4, Karachi");
 const PHONES=["03008235614","03163006808"]; 
 const PAGES=[
- {ev:"nikah",img:"nikah",acts:[cal("Nikah of Azmat & Saba","2027-01-18","11:00","12:00","Hyderabad")]},
+ {ev:"nikah",img:"nikah",hot:[1478,DIR_N],acts:[dir(DIR_N),cal("Nikah of Azmat & Saba","2027-01-18","11:00","12:00","Eidgah Mosque, Ranibagh, Qasimabad, Hyderabad")]},
  {ev:"mayoon",img:"mayoon",hot:[1432,DIR_M],acts:[dir(DIR_M),cal("Mayoon of Azmat & Saba","2027-01-22","19:00","22:00","House R199, Street 8, PS City 2, Scheme 33, Karachi")]},
  {ev:"qawali",img:"qawali",hot:[1460,DIR_V],acts:[dir(DIR_V),cal("Qawali Night","2027-01-23","21:00","23:30","Amma Farmhouse, Memon Goth, Karachi")]},
  {ev:"valima",img:"valima1",acts:[]},
