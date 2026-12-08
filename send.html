@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Invitation link builder</title>
+<style>
+body{margin:0;background:#e9e4d0;font-family:Georgia,serif;color:#3d4a36;display:flex;flex-direction:column;align-items:center;padding:20px}
+.box{background:#f6f0dd;border:1px solid #b9b58f;border-radius:14px;padding:20px;max-width:440px;width:100%;box-sizing:border-box}
+h1{font-size:20px;margin:0 0 14px;font-weight:400}
+label.ev{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #cfcaa8;border-radius:8px;margin:6px 0;font-size:16px;background:#fbf8ec}
+label.ev input{width:20px;height:20px;accent-color:#5d6b4a}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button,.b{font:inherit;font-size:14px;padding:8px 12px;border-radius:20px;border:1px solid #7b8764;background:#fbf8ec;color:#3d4a36;cursor:pointer;text-decoration:none}
+.pri{background:#5d6b4a;color:#fff}
+input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px;border:1px solid #cfcaa8;border-radius:8px;background:#fff;margin-top:6px}
+#out{font-size:13px;word-break:break-all;margin-top:12px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+small{color:#7b8764}
+</style></head><body><div class="box">
+<h1>Choose what this guest is invited to</h1>
+<div class="pre"><button data-p="nikah,mayoon,qawali,valima">All events</button><button data-p="nikah">Nikah only</button><button data-p="nikah,valima">Nikah + Valima</button><button data-p="mayoon,qawali">Mayoon + Qawali</button><button data-p="valima">Valima only</button></div>
+<label class="ev"><input type="checkbox" value="nikah" checked> Nikah &ndash; 18 Jan, Hyderabad</label>
+<label class="ev"><input type="checkbox" value="mayoon" checked> Mayoon &ndash; 22 Jan, Karachi</label>
+<label class="ev"><input type="checkbox" value="qawali" checked> Qawali night &ndash; 23 Jan</label>
+<label class="ev"><input type="checkbox" value="valima" checked> Valima &ndash; 24 Jan (incl. dress code)</label>
+<input type="text" id="g" placeholder="Guest name (optional, shows as &ldquo;Dear &hellip;&rdquo;)">
+<div id="out"></div>
+<div class="row"><button class="pri" id="cp">Copy link</button><a class="b" id="wa" target="_blank" rel="noopener">Share via WhatsApp</a><a class="b" id="pv" target="_blank" rel="noopener">Preview</a></div>
+<p><small>Each link shows only the selected cards. Tick at least one event.</small></p>
+</div><script>
+const B=location.origin+location.pathname.replace(/send\.html$/,"");
+const cb=[...document.querySelectorAll("input[type=checkbox]")],g=document.getElementById("g"),out=document.getElementById("out");
+function url(){const v=cb.filter(c=>c.checked).map(c=>c.value);if(!v.length)return"";let u=B+"?e="+v.join(",");if(g.value.trim())u+="&g="+encodeURIComponent(g.value.trim());return u}
+function upd(){const u=url();out.textContent=u||"Select at least one event";document.getElementById("pv").href=u||"#";
+ document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent("Assalamu Alaikum"+(g.value.trim()?" "+g.value.trim():"")+",\nYou are warmly invited to the wedding of Azmat & Saba. Please open your invitation:\n"+u)}
+cb.forEach(c=>c.onchange=upd);g.oninput=upd;
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=b.dataset.p.split(",");cb.forEach(c=>c.checked=p.includes(c.value));upd()});
+document.getElementById("cp").onclick=async e=>{const u=url();if(!u)return;try{await navigator.clipboard.writeText(u)}catch(x){const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy link",1500)};
+upd();
+</script></body></html>

@@ -192,6 +192,9 @@ const ADMIN=!!QS.get("admin")||HASH==="admin";
 const ALL=["nikah","mayoon","qawali","valima"];
 const want=ADMIN||!HASH?ALL:HASH.split(/[-,]/).filter(x=>ALL.includes(x));
 const list=PAGES.filter(p=>want.includes(p.ev));
+{const NM={nikah:"Nikah",mayoon:"Mayoon",qawali:"Qawali",valima:"Valima"},L=document.querySelector(".letter");
+ L.querySelector("em").innerHTML=want.map(x=>NM[x]).join(" &middot; ");
+ const g=(QS.get("g")||"").trim().slice(0,40);if(g)L.querySelector("i").textContent="Dear "+g}
 const card=document.getElementById("card"),SW=document.querySelector("#sw i"),dots=document.getElementById("dots"),bar=document.getElementById("bar");
 list.forEach((p,i)=>{const d=document.createElement("div");d.className="pg";d.innerHTML=`<img src="${p.img}.jpg" alt="">`+(p.hot?`<a class="hot" href="${p.hot[1]}" target="_blank" rel="noopener" aria-label="Get directions" style="top:${(p.hot[0]-42)/19.2}%;height:${84/19.2}%"></a>`:"");card.appendChild(d);dots.appendChild(document.createElement("i"))});
 const sp=document.getElementById("specks");for(let i=0;i<22;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.setProperty("--dx",(Math.random()*80-40)+"px");s.style.animationDuration=(9+Math.random()*10)+"s";s.style.animationDelay=(-Math.random()*14)+"s";const z=3+Math.random()*6;s.style.width=s.style.height=z+"px";sp.appendChild(s)}
