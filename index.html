@@ -175,10 +175,10 @@ const DIR_N="https://www.google.com/maps/dir/?api=1&travelmode=driving&destinati
 const DIR_M="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent("PS City 2, Sector 31, Punjabi Saudagaran Phase 4, Karachi");
 const PHONES=["03008235614","03163006808"]; 
 const PAGES=[
+ {ev:"*",img:"cover",acts:[]},
  {ev:"nikah",img:"nikah",hot:[1478,DIR_N],acts:[dir(DIR_N),cal("Nikah of Azmat & Saba","2027-01-18","11:00","12:00","Eidgah Mosque, Ranibagh, Qasimabad, Hyderabad")]},
  {ev:"mayoon",img:"mayoon",hot:[1432,DIR_M],acts:[dir(DIR_M),cal("Mayoon of Azmat & Saba","2027-01-22","19:00","22:00","House R199, Street 8, PS City 2, Scheme 33, Karachi")]},
  {ev:"qawali",img:"qawali",hot:[1460,DIR_V],acts:[dir(DIR_V),cal("Qawali Night","2027-01-23","21:00","23:30","Amma Farmhouse, Memon Goth, Karachi")]},
- {ev:"valima",img:"valima1",acts:[]},
  {ev:"valima",img:"valima2",hot:[1385,DIR_V],acts:[dir(DIR_V),cal("Valima of Azmat & Saba","2027-01-24","12:00","15:00","Amma Farmhouse, Memon Goth, Karachi")]},
  {ev:"valima",img:"dress",acts:[]},
  {ev:"valima",img:"valima3",hot:[1554,DIR_V],acts:[dir(DIR_V),...PHONES.map(p=>({t:"Call "+p.replace(/^(\d{4})(\d+)$/,"$1 $2"),h:"tel:"+p}))]}
@@ -191,7 +191,7 @@ const HASH=(QS.get("e")||(location.hash||"").replace("#","")).trim();
 const ADMIN=!!QS.get("admin")||HASH==="admin";
 const ALL=["nikah","mayoon","qawali","valima"];
 const want=ADMIN||!HASH?ALL:HASH.split(/[-,]/).filter(x=>ALL.includes(x));
-const list=PAGES.filter(p=>want.includes(p.ev));
+const list=PAGES.filter(p=>p.ev==="*"||want.includes(p.ev));
 {const NM={nikah:"Nikah",mayoon:"Mayoon",qawali:"Qawali",valima:"Valima"},L=document.querySelector(".letter");
  L.querySelector("em").innerHTML=want.map(x=>NM[x]).join(" &middot; ");
  const g=(QS.get("g")||"").trim().slice(0,40);if(g)L.querySelector("i").textContent="Dear "+g}
