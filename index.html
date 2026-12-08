@@ -7,7 +7,8 @@
 <meta property="og:title" content="Azmat &amp; Saba">
 <meta property="og:description" content="You are warmly invited. Tap to open your invitation.">
 <meta property="og:url" content="https://hussain-azmat.github.io/a-s/">
-<meta property="og:image" content="https://hussain-azmat.github.io/a-s/og.jpg">
+<meta property="og:image" content="https://hussain-azmat.github.io/a-s/og2.jpg">
+<meta property="og:image:secure_url" content="https://hussain-azmat.github.io/a-s/og2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -174,7 +175,7 @@ const DIR_V="https://www.google.com/maps/dir/?api=1&travelmode=driving&destinati
 const DIR_N="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=25.3856842,68.3400759";
 const DIR_M="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent("PS City 2, Sector 31, Punjabi Saudagaran Phase 4, Karachi");
 const PHONES=["03008235614","03163006808"]; 
-const VER="4"; // bump when any card image changes, so guests never see stale cards
+const VER="5"; // bump when any card image changes, so guests never see stale cards
 const PAGES=[
  {ev:"*",img:"cover",acts:[]},
  {ev:"nikah",img:"nikah",hot:[1478,DIR_N],acts:[dir(DIR_N),cal("Nikah of Azmat & Saba","2027-01-18","11:00","12:00","Eidgah Mosque, Ranibagh, Qasimabad, Hyderabad")]},
@@ -182,7 +183,7 @@ const PAGES=[
  {ev:"qawali",img:"qawali",hot:[1460,DIR_V],acts:[dir(DIR_V),cal("Qawali Night","2027-01-23","21:00","23:30","Amma Farmhouse, Memon Goth, Karachi")]},
  {ev:"valima",img:"valima2",hot:[1475,DIR_V],acts:[dir(DIR_V),cal("Valima of Azmat & Saba","2027-01-24","12:00","15:00","Amma Farmhouse, Memon Goth, Karachi")]},
  {ev:"valima",img:"dress",acts:[]},
- {ev:"valima",img:"valima3",hot:[1554,DIR_V],acts:[dir(DIR_V),...PHONES.map(p=>({t:"Call "+p.replace(/^(\d{4})(\d+)$/,"$1 $2"),h:"tel:"+p}))]}
+ {ev:"valima",img:"valima3",hot:[1480,DIR_V],acts:[dir(DIR_V),...PHONES.map(p=>({t:"Call "+p.replace(/^(\d{4})(\d+)$/,"$1 $2"),h:"tel:"+p}))]}
 ];
 function dir(u){return{t:"Get directions",h:u,pri:1}}
 function cal(title,d,s,e,loc){const z=x=>x.replace(/-/g,"");const f=(dd,t)=>z(dd)+"T"+t.replace(":","")+"00";
