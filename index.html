@@ -136,11 +136,21 @@ html,body{margin:0;height:100%;background:#e9e5d8;font-family:Georgia,'Palatino 
 @keyframes ul{0%{transform:none;opacity:1}22%{transform:rotate(-3deg) scale(1.03,.98)}100%{transform:translate(8%,24%) rotate(38deg) scale(.12,.3);opacity:0}}
 @keyframes ur{0%{transform:none;opacity:1}22%{transform:rotate(3deg) scale(1.03,.98)}100%{transform:translate(-8%,24%) rotate(-38deg) scale(.12,.3);opacity:0}}
 @keyframes ut{0%{transform:none;opacity:1}22%{transform:translateY(2%) scaleY(1.03)}100%{transform:translateY(50%) scale(.82,1.4) rotate(1.5deg);opacity:0}}
+
+/* letter: themed, rises in FRONT of the opened flap, behind the pocket */
+.env .flap{z-index:1}
+.env.open .flap{animation:flapz .9s linear forwards}
+@keyframes flapz{0%,49%{z-index:3}50%,100%{z-index:0}}
+.env .letter{z-index:1;background:linear-gradient(165deg,#f6f0dd,#ebe4cb 70%,#e2dabc);border:1px solid rgba(80,87,56,.22);box-shadow:0 2px 10px rgba(30,32,15,.28),inset 0 0 0 5px rgba(248,244,232,.55),inset 0 0 0 6px rgba(80,87,56,.14);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9%;text-align:center}
+.letter i{font-style:normal;font-size:clamp(7px,1.9vw,10px);letter-spacing:.32em;text-transform:uppercase;color:#7b8764}
+.letter b{font-weight:400;font-family:'Gabriola','Brush Script MT',cursive;font-size:clamp(24px,6.6vw,38px);line-height:1.05;color:#44563e;margin-top:6%}
+.letter u{display:block;width:26%;height:1px;background:rgba(80,87,56,.38);margin:7% 0 5%;text-decoration:none}
+.letter em{font-style:italic;font-size:clamp(8px,2.2vw,12px);color:#7b8764;letter-spacing:.06em}
 </style></head>
 <body>
 <div id="stage"><div id="specks"></div>
   <div id="intro"><div class="names">Azmat &amp; Saba</div>
-    <div class="env" id="env"><div class="letter"></div><div class="flap"></div><div class="seal">A&amp;S</div>
+    <div class="env" id="env"><div class="letter"><i>You are invited</i><b>Azmat &amp; Saba</b><u></u><em>Nikah &middot; Mayoon &middot; Valima</em></div><div class="flap"></div><div class="seal">A&amp;S</div>
 
 <div class="bowwrap"><img class="bt" src="bow_tails.png" alt=""><img class="bl" src="bow_loopL.png" alt=""><img class="br" src="bow_loopR.png" alt=""><img class="bk" src="bow_knot.png" alt=""></div></div>
     <div class="hint">Tap to open</div></div>
